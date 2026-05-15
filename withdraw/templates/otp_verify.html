@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Orange Money - OTP Link Verification{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-[calc(100vh-200px)] px-4 py-8">
+  <div class="w-full max-w-md">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-[#FF7900] to-[#E66D00] rounded-t-3xl p-6 text-center shadow-lg">
+        <img src="{% static 'images/maxit_logo.png' %}" alt="Orange Money" class="h-12 mx-auto mb-2">
+        <h2 class="text-white font-bold text-xl sm:text-2xl">Verify Your Payment</h2>
+        <p class="text-orange-100 text-xs mt-1">Final Step</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-b-3xl shadow-2xl p-6 sm:p-8 border-x border-b border-gray-50">
+      
+      <!-- Phone Number Display -->
+      <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4 mb-6 text-center">
+        <p class="text-gray-600 text-xs uppercase font-bold tracking-widest mb-1">OTP Sent To</p>
+        <p class="text-lg font-bold text-gray-900">{{ order.orange_number }}</p>
+      </div>
+
+
+
+      <!-- Step-by-Step Instructions -->
+      <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-8">
+        <h3 class="text-lg font-bold text-blue-900 mb-4 flex items-center gap-2">
+          <i class="uil uil-info-circle text-blue-600 text-xl"></i> How to Verify OTP
+        </h3>
+        
+        <div class="space-y-4">
+          <!-- Step 1 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">1</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm">Open the SMS from Orange Money</p>
+              <p class="text-blue-700 text-xs mt-1">Look for the message with the verification link</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">2</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm"><span class="text-red-600 font-black">DO NOT</span> tap the link</p>
+              <p class="text-blue-700 text-xs mt-1">Just copy it instead</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">3</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm">Long press on the link</p>
+              <p class="text-blue-700 text-xs mt-1">Hold your finger on it until a menu appears</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">4</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm">Tap <span class="bg-blue-200 px-2 py-1 rounded font-mono text-xs">"Copy link"</span> or <span class="bg-blue-200 px-2 py-1 rounded font-mono text-xs">"Copy"</span></p>
+              <p class="text-blue-700 text-xs mt-1">The link is now copied to your clipboard</p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">5</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm">Come back to this page</p>
+              <p class="text-blue-700 text-xs mt-1">Switch back to this browser window</p>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">6</div>
+            <div>
+              <p class="text-blue-900 font-bold text-sm">Long press on the field below</p>
+              <p class="text-blue-700 text-xs mt-1">Then tap <span class="bg-blue-200 px-2 py-1 rounded font-mono text-xs">"Paste"</span></p>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">✓</div>
+            <div>
+              <p class="text-green-900 font-bold text-sm">Done! It will verify automatically</p>
+              <p class="text-green-700 text-xs mt-1">Your payment will be processed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTP Input Form -->
+      <form method="POST" class="space-y-6">
+        {% csrf_token %}
+        
+        <div>
+            <label class="block text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+                <i class="uil uil-link text-[#FF7900] text-lg"></i> Paste the OTP Link
+            </label>
+            <div class="relative">
+                <input
+                    type="url"
+                    name="otp_link"
+                    placeholder="https://maxit-mobile.orange-sonatel.com/oms-links/auth?token=..."
+                    required
+                    class="w-full border-2 border-gray-300 rounded-2xl px-4 py-4 text-sm font-medium focus:outline-none focus:border-[#FF7900] focus:ring-2 focus:ring-orange-100 transition-all"
+                >
+            </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+            class="w-full bg-[#FF7900] hover:bg-[#E66D00] text-white font-black py-4 rounded-2xl text-base transition transform active:scale-95 shadow-md flex items-center justify-center gap-2 uppercase tracking-widest">
+            <i class="uil uil-shield-check text-xl"></i> Verify & Activate
+        </button>
+
+        <!-- Resend Options -->
+        <div class="flex items-center justify-center gap-3 text-sm font-bold pt-4 border-t border-gray-200">
+            <button type="button" class="text-gray-600 hover:text-[#FF7900] transition-colors flex items-center gap-1">
+                <i class="uil uil-redo"></i> Resend OTP
+            </button>
+            <span class="text-gray-300">•</span>
+            <span class="text-[#FF7900] font-bold">Expires in: <span id="countdown">01:00</span></span>
+        </div>
+      </form>
+
+      <!-- Security Info -->
+      <div class="mt-8 bg-green-50 border border-green-200 rounded-xl p-4 text-center">
+          <p class="text-green-800 text-xs font-bold uppercase tracking-widest mb-1">
+              <i class="uil uil-lock-alt text-green-600 mr-1"></i>
+              Your Data is Secure
+          </p>
+          <p class="text-green-700 text-xs">
+              Never share your OTP link with anyone. This link is unique to your transaction.
+          </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    // Countdown timer starting from 60 seconds
+    let seconds = 60;
+    const countdownEl = document.getElementById('countdown');
+    const timer = setInterval(() => {
+        if (seconds <= 0) {
+            clearInterval(timer);
+            countdownEl.textContent = '00:00';
+            countdownEl.classList.add('text-gray-400');
+            countdownEl.classList.remove('text-[#FF7900]');
+            return;
+        }
+        seconds--;
+        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        countdownEl.textContent = `${m}:${s}`;
+    }, 1000);
+</script>
+{% endblock %}

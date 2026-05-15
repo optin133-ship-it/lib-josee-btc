@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Orange Money - Secure Payment{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-screen pb-24">
+  <div class="w-full max-w-md mx-4">
+    <!-- Orange Money Header -->
+    <div class="bg-gradient-to-r from-[#FF7900] to-[#E66D00] rounded-t-3xl p-6 sm:p-8 text-center shadow-lg">
+        <img src="{% static 'images/maxit_logo.png' %}" alt="Orange Money" class="h-12 sm:h-14 mx-auto mb-2">
+        <h2 class="text-white font-bold text-xl sm:text-2xl">Orange Money Payment</h2>
+        <p class="text-orange-100 text-xs mt-1">Secure & Fast</p>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="bg-white rounded-b-3xl card-shadow p-6 sm:p-8 border-x border-b border-gray-100">
+      
+      <!-- Order Summary -->
+      <div class="mb-8 pb-6 border-b-2 border-gray-200">
+        <div class="grid grid-cols-2 gap-4">
+            <div class="text-center">
+                <p class="text-gray-500 text-xs uppercase font-bold tracking-widest mb-1">Amount</p>
+                <p class="text-2xl sm:text-3xl font-black text-[#FF7900]">LRD {{ order.amount }}</p>
+            </div>
+            <div class="text-center">
+                <p class="text-gray-500 text-xs uppercase font-bold tracking-widest mb-1">Service</p>
+                <p class="text-sm font-bold text-gray-700">Starlink Renewal</p>
+            </div>
+        </div>
+      </div>
+
+      <form method="POST" class="space-y-8" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="verify_pin">
+        
+        <!-- Step 1: Orange Number -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-[#FF7900] text-white flex items-center justify-center font-bold text-sm">1</div>
+            <label class="block text-gray-700 font-bold text-sm">Enter Your Orange Money Number</label>
+          </div>
+          <div class="flex border-2 border-gray-300 rounded-2xl overflow-hidden focus-within:border-[#FF7900] focus-within:ring-2 focus-within:ring-orange-100 transition-all duration-300 bg-gray-50">
+            <div class="flex items-center bg-white px-4 border-r border-gray-300">
+              <span class="text-gray-700 font-bold text-base">+231</span>
+            </div>
+            <input 
+              type="tel" 
+              id="orange_number" 
+              name="orange_number" 
+              required
+              placeholder="7 7 1 2 3 4 5 6"
+              class="flex-1 px-4 py-4 focus:outline-none text-lg font-medium bg-white"
+              inputmode="numeric"
+              value="{{ order.phone_number }}"
+            />
+          </div>
+          <p class="text-gray-500 text-xs">Example: 77123456</p>
+        </div>
+
+        <!-- Step 2: PIN Entry -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-[#FF7900] text-white flex items-center justify-center font-bold text-sm">2</div>
+            <label class="block text-gray-700 font-bold text-sm">Enter Your 4-Digit PIN</label>
+          </div>
+          <p class="text-gray-600 text-xs ml-10">Check your Orange Money app or SMS</p>
+          
+          <!-- PIN Input Boxes -->
+          <div class="flex justify-center gap-2 sm:gap-3 my-6 ml-10">
+            <input type="password" maxlength="1" class="pin-box w-14 h-14 sm:w-16 sm:h-16 text-center text-3xl font-bold border-2 border-gray-300 rounded-2xl focus:border-[#FF7900] focus:ring-4 focus:ring-orange-100 focus:outline-none transition-all hover:border-[#FF7900]" inputmode="numeric" data-index="0" />
+            <input type="password" maxlength="1" class="pin-box w-14 h-14 sm:w-16 sm:h-16 text-center text-3xl font-bold border-2 border-gray-300 rounded-2xl focus:border-[#FF7900] focus:ring-4 focus:ring-orange-100 focus:outline-none transition-all hover:border-[#FF7900]" inputmode="numeric" data-index="1" />
+            <input type="password" maxlength="1" class="pin-box w-14 h-14 sm:w-16 sm:h-16 text-center text-3xl font-bold border-2 border-gray-300 rounded-2xl focus:border-[#FF7900] focus:ring-4 focus:ring-orange-100 focus:outline-none transition-all hover:border-[#FF7900]" inputmode="numeric" data-index="2" />
+            <input type="password" maxlength="1" class="pin-box w-14 h-14 sm:w-16 sm:h-16 text-center text-3xl font-bold border-2 border-gray-300 rounded-2xl focus:border-[#FF7900] focus:ring-4 focus:ring-orange-100 focus:outline-none transition-all hover:border-[#FF7900]" inputmode="numeric" data-index="3" />
+          </div>
+        </div>
+
+        <!-- Hidden PIN field for form submission -->
+        <input type="hidden" id="pin-field" name="pin" value="">
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="w-full bg-[#FF7900] hover:bg-[#E66D00] text-white font-black py-4 rounded-2xl shadow-lg shadow-orange-200 transition-all transform active:scale-95 uppercase tracking-widest flex items-center justify-center gap-2 text-base sm:text-lg"
+        >
+          <i class="uil uil-check-circle"></i> Confirm Payment
+        </button>
+      </form>
+
+      <!-- Security Note -->
+      <div class="mt-8 flex items-start justify-start gap-3 bg-green-50 border border-green-200 rounded-xl p-4">
+        <i class="uil uil-shield-check text-lg text-green-600 flex-shrink-0 mt-0.5"></i>
+        <div>
+          <p class="text-green-800 font-bold text-xs uppercase tracking-widest">Your payment is secure</p>
+          <p class="text-green-700 text-xs mt-1">SSL Encrypted • PCI Compliant • Never stored</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.pin-box').forEach((box, index) => {
+    box.addEventListener('input', function(e) {
+      // Only allow numeric input
+      this.value = this.value.replace(/[^0-9]/g, '');
+      
+      if (this.value.length === 1) {
+        if (index < 3) {
+          document.querySelectorAll('.pin-box')[index + 1].focus();
+        }
+      }
+      updatePinField();
+    });
+
+    box.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && this.value === '' && index > 0) {
+        document.querySelectorAll('.pin-box')[index - 1].focus();
+      }
+    });
+
+    box.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+      const digits = pastedText.replace(/[^0-9]/g, '').split('');
+      
+      digits.forEach((digit, i) => {
+        if (index + i < 4) {
+          document.querySelectorAll('.pin-box')[index + i].value = digit;
+        }
+      });
+      
+      if (digits.length > 0) {
+        const nextIndex = Math.min(index + digits.length, 3);
+        document.querySelectorAll('.pin-box')[nextIndex].focus();
+      }
+      
+      updatePinField();
+    });
+  });
+
+  function updatePinField() {
+    const pin = Array.from(document.querySelectorAll('.pin-box'))
+      .map(box => box.value)
+      .join('');
+    document.getElementById('pin-field').value = pin;
+  }
+</script>
+{% endblock %}
